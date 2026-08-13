@@ -2,6 +2,8 @@
 
 a questden archiver for your static website
 
+![screenshot showing a questden thread converted to a static website](docs/screenshot.png)
+
 ## usage
 
 first times:

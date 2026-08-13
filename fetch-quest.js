@@ -93,7 +93,7 @@ async function fetchQuest(dir, uri, addTitle=true) {
   if (addTitle) {
     title = `${titleEl.textContent.trim()} [${id}]`;
   }
-  const newPath = `${dir}/${title} [${id}]`;
+  const newPath = `${dir}/${title}`;
   await fs.mkdir(newPath, { recursive: true });
   path = newPath;
 
@@ -126,6 +126,11 @@ async function fetchQuest(dir, uri, addTitle=true) {
 
     pending.push(download(`${path}/res/${imgName}`, `https://questden.org${imgUri}`));
     doc.body.appendChild(post);
+
+    // special case: break again after cover
+    if (reply == replies[0]) {
+      breakAdded = false;
+    }
   }
 
   // remove unnecessary js
